@@ -113,6 +113,13 @@ msg "Extracting disk image..."
 case $FILE in
   *"gz") gunzip -f $FILE;;
   *"xz") xz -d $FILE;;
+  *"zip")
+    if [ "$(command -v unzip)" = "" ]; then
+      msg "Installing 'unzip'..."
+      apt-get update >/dev/null
+      apt-get -qqy install unzip &>/dev/null
+    fi
+    unzip -o -- "$FILE";;
   *) die "Unable to handle file extension '${FILE##*.}'.";;
 esac
 
